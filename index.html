@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | Intelligent Skincare Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        [data-theme="dark"] .hero h1 {
+            background: linear-gradient(to bottom, #fff 0%, #a0a0c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: var(--mu);
+            max-width: 700px;
+        }
+
+        .quiz-container {
+            background: var(--cb);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--br);
+            max-width: 900px;
+            margin: 2rem auto 5rem;
+            padding: 4rem;
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .scanner-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            border-radius: 30px;
+            overflow: hidden;
+            background: #000;
+            aspect-ratio: 3/4;
+            border: 2px solid var(--pr);
+            box-shadow: var(--sh);
+        }
+
+        #camera-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scanner-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: var(--sc);
+            box-shadow: 0 0 15px var(--sc);
+            top: 0;
+            display: none;
+            animation: scanMove 3s infinite linear;
+        }
+
+        @keyframes scanMove {
+            0% {
+                top: 10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 90%;
+                opacity: 0;
+            }
+        }
+
+        .scan-status {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 18px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            font-size: 0.85rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--sf);
+            border: 1px solid var(--br);
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--sf2);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--br);
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--mu);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item strong {
+            font-size: 1.5rem;
+            color: var(--sc);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="ai-analysis.html">AI Analysis</a></li>
+                <li><a href="custom-routines.html">Routines</a></li>
+                <li><a href="partner-pharmacies.html">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html">Consultation</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle-wrap">
+            <span class="toggle-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-icon">☀️</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero reveal">
+            <h1>Embrace Your<br>Natural Glow</h1>
+            <p>Welcome to SkinE, where science meets self-care. Our AI analysis helps you understand your skin's unique
+                language with kindness and precision.</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="#quiz" class="btn btn-primary" onclick="startCamera()"> Reveal Your Routine</a>
+                <a href="ai-analysis.html" class="btn btn-secondary">Deep AI Scan</a>
+            </div>
+        </section>
+
+        <section id="quiz" class="reveal">
+            <div id="quiz-screen" class="quiz-container">
+                <h2 style="margin-bottom: 1rem;">Skin Wellness Scan</h2>
+                <p style="margin-bottom: 2.5rem; color: var(--mu);">Let's uncover what your skin needs today. Our
+                    intelligent AI analysis is ready when you are.</p>
+
+                <div id="scanner-view" class="scanner-container hidden">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <div class="scanner-overlay">
+                        <div id="scan-line" class="scan-line"></div>
+                        <div id="scan-status" class="scan-status">Align your face in the frame...</div>
+                    </div>
+                </div>
+
+                <div id="quiz-intro">
+                    <button class="btn btn-primary" id="start-scan-btn" onclick="startCamera()">✦ Connect with SkinE
+                        AI</button>
+                    <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--mu);">🔒 Your privacy is sacred. All
+                        processing happens locally on your device.</p>
+                </div>
+
+                <div id="scan-actions" class="hidden" style="margin-top: 2rem;">
+                    <button class="btn btn-primary" id="perform-scan-btn" onclick="performAIScan()">Begin
+                        Analysis</button>
+                </div>
+            </div>
+
+            <div id="result-screen" class="quiz-container hidden">
+                <div class="rh" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Your Custom Care Plan</h2>
+                    <p style="color: var(--mu);">Scientifically matched products with trusted pharmacy partners.</p>
+                </div>
+
+                <div id="ai-stats"
+                    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Stats injected by JS -->
+                </div>
+
+                <div id="clinical-verdict"></div>
+
+                <div class="routine-header"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--br); padding-bottom: 1rem;">
+                    <h3 style="font-size: 1.2rem;">Step-by-Step Routine</h3>
+                    <div class="routine-tabs"
+                        style="display: flex; gap: 0.5rem; background: var(--sf2); padding: 0.4rem; border-radius: 50px;">
+                        <button class="btn btn-secondary tab-btn active"
+                            style="padding: 0.5rem 1.5rem; font-size: 0.85rem;"
+                            onclick="displayRoutine('morning')">Morning</button>
+                        <button class="btn btn-secondary tab-btn" style="padding: 0.5rem 1.5rem; font-size: 0.85rem;"
+                            onclick="displayRoutine('night')">Night</button>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="product-grid">
+                    <!-- Products will be injected here -->
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <button class="btn btn-secondary" onclick="restartQuiz()">New Analysis</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="reveal" style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">The SkinE Philosophy</h2>
+            <p style="color: var(--mu); font-size: 1.1rem; line-height: 1.8;">SkinE isn't just about products;
+                it's
+                about the relationship you have with yourself. We combine deep technology with a heart for
+                wellness to
+                help you thrive.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1.5rem; display: block;">SkinE</div>
+                <p style="max-width: 300px;">Advanced clinical AI combining dermatological precision with expert
+                    pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Data Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkinE. Skin intelligence, redefined.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

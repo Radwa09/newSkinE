@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | Pharmacist Consultation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .page-hero {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 10% 4rem;
+        }
+
+        .page-hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            color: var(--sc);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        [data-theme="dark"] .page-hero h1 {
+            background: linear-gradient(to bottom, #fff, #a0a0c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            color: var(--mu);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        .consult-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            padding: 0 10% 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .expert-card {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 30px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            text-align: center;
+            height: fit-content;
+        }
+
+        .expert-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--sf2);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border: 2px solid var(--pr);
+            position: relative;
+        }
+
+        .online-status {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: #22c55e;
+            border: 3px solid var(--bg2);
+            border-radius: 50%;
+        }
+
+        .expert-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .expert-info span {
+            color: var(--sc);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .expert-bio {
+            color: var(--mu);
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .chat-window {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            min-height: 600px;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            background: var(--sf2);
+            border-bottom: 1px solid var(--br);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 1.2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .m-expert {
+            background: var(--sf);
+            border: 1px solid var(--br);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .m-user {
+            background: linear-gradient(135deg, var(--pr), var(--sc));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input {
+            padding: 1.5rem 2rem;
+            background: var(--sf2);
+            border-top: 1px solid var(--br);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--br);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            color: var(--tx);
+            font-family: inherit;
+            outline: none;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--pr);
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--pr);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: var(--sc);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1000px) {
+            .consult-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-analysis.html">AI Analysis</a></li>
+                <li><a href="custom-routines.html">Routines</a></li>
+                <li><a href="partner-pharmacies.html">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html" class="active">Consultation</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle-wrap">
+            <span class="toggle-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-icon">☀️</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero reveal">
+            <span class="badge">✦ Expert Supervision</span>
+            <h1>Live Pharmacist<br>Consultation</h1>
+            <p>Your AI results verified by certified clinical dermato-pharmacists. Human expertise meets digital
+                precision.</p>
+            <div class="badge" style="color:#22c55e; border-color:#22c55e;">✓ SkinE Pro Active</div>
+        </section>
+
+        <div class="consult-container">
+            <!-- Expert Profile -->
+            <aside class="expert-card reveal">
+                <div class="expert-avatar">
+                    👨‍⚕️
+                    <div class="online-status"></div>
+                </div>
+                <div class="expert-info">
+                    <h3>Dr. Julian Reed</h3>
+                    <span>Chief Dermato-Pharmacist</span>
+                </div>
+                <p class="expert-bio">Specializing in acne-prone and sensitive skin profiles with over 12 years of
+                    clinical experience in advanced dermatological formulations.</p>
+                <div style="border-top: 1px solid var(--br); padding-top: 1.5rem;">
+                    <p style="font-size: 0.85rem; color: var(--mu); margin-bottom: 0.5rem;">Current Response Time</p>
+                    <strong style="color: #22c55e;">~ 4 minutes</strong>
+                </div>
+            </aside>
+
+            <!-- Chat Window -->
+            <div class="chat-window reveal">
+                <div class="chat-header">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <span style="font-size: 1.5rem;">👨‍⚕️</span>
+                        <div>
+                            <div style="font-weight: 700;">Julian Reed</div>
+                            <div style="font-size: 0.75rem; color: #22c55e;">Active now</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.8rem;">
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;"
+                            onclick="startCamera()">✦ Share Analysis</button>
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Clinical
+                            History</button>
+                    </div>
+                </div>
+
+                <div id="scanner-view" class="scanner-container hidden"
+                    style="margin: 1rem; position: relative; border-radius: 20px; overflow: hidden; border: 2px solid var(--pr);">
+                    <video id="camera-feed" autoplay playsinline
+                        style="width: 100%; height: 250px; object-fit: cover;"></video>
+                    <div class="scanner-overlay"
+                        style="position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <div id="scan-line" class="scan-line"
+                            style="position: absolute; width: 100%; height: 2px; background: var(--sc); top: 0; display: none; animation: scanMove 3s infinite linear;">
+                        </div>
+                        <div id="scan-status" class="scan-status"
+                            style="position: absolute; bottom: 10px; color: white; background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 15px; font-size: 0.75rem;">
+                            Connecting AI...</div>
+                    </div>
+                    <div id="scan-actions" class="hidden"
+                        style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);">
+                        <button class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;"
+                            onclick="performAIScan()">Begin Analysis</button>
+                    </div>
+                </div>
+
+                <div id="result-screen" class="hidden"
+                    style="margin: 1rem; padding: 1.5rem; background: var(--sf); border-radius: 20px; border: 1px solid var(--br);">
+                    <h4 style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--sc);">Clinical Data Shared with
+                        Julian</h4>
+                    <div id="ai-stats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;">
+                        <!-- Shared stats -->
+                    </div>
+                </div>
+
+                <div class="chat-messages">
+                    <div class="message m-expert reveal">
+                        Hello! I've just reviewed your SkinE AI analysis. I see your acne score is currently at 28% with
+                        moderate T-zone oiliness.
+                    </div>
+                    <div class="message m-expert reveal">
+                        Based on your profile, the Salicylic Acid cleanser is a great choice, but I'd recommend starting
+                        it only 3 nights a week to ensure your barrier stays healthy. How does your skin feel currently?
+                    </div>
+                    <div class="message m-user reveal">
+                        It feels a bit tight after washing, but then gets oily within 2 hours.
+                    </div>
+                    <div class="message m-expert reveal">
+                        That sounds like a classic signs of a thirsty barrier overcompensating with oil. Let's adjust
+                        your routine to include a more hydrating step first.
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" placeholder="Type your concerns here...">
+                    <button class="send-btn" aria-label="Send message">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1.5rem; display: block;">SkinE</div>
+                <p style="max-width: 300px;">Advanced clinical AI combining dermatological precision with expert
+                    pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Data Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkinE. Skin intelligence, redefined.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Local simulation for upgrade
+        function simulateUpgrade() {
+            const status = document.getElementById('upgrade-status');
+            if (!status) return;
+            status.classList.remove('hidden');
+            status.innerText = "Processing clinical upgrade...";
+            setTimeout(() => {
+                status.innerText = "Success! Pro Access enabled.";
+                status.style.color = "#22c55e";
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

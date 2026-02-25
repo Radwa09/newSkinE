@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | Custom Routines</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 10% 4rem;
+        }
+
+        .page-hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            color: var(--sc);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        [data-theme="dark"] .page-hero h1 {
+            background: linear-gradient(to bottom, #fff, #a0a0c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            color: var(--mu);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--mu);
+            margin-bottom: 3.5rem;
+            font-size: 1.05rem;
+        }
+
+        .time-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3.5rem;
+            background: var(--sf2);
+            padding: 0.5rem;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--br);
+        }
+
+        .time-tab {
+            padding: 0.8rem 2.2rem;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            color: var(--mu);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .time-tab.active {
+            background: var(--pr);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .sample-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.8rem;
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.35s ease;
+        }
+
+        .sample-step:hover {
+            border-color: var(--sc);
+            transform: scale(1.02);
+            box-shadow: var(--sh);
+        }
+
+        .s-num {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: linear-gradient(135deg, var(--pr), var(--sc));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .s-info .s-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--sc);
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .s-info h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .s-info p {
+            color: var(--mu);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .skin-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .skin-type-card {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .skin-type-card:hover {
+            border-color: var(--ac);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(100, 223, 223, 0.15);
+        }
+
+        .skin-type-card span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .skin-type-card h3 {
+            color: var(--tx);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .skin-type-card p {
+            color: var(--mu);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-analysis.html">AI Analysis</a></li>
+                <li><a href="custom-routines.html" class="active">Routines</a></li>
+                <li><a href="partner-pharmacies.html">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html">Consultation</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle-wrap">
+            <span class="toggle-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-icon">☀️</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero reveal">
+            <span class="badge">✦ Personalized Regimens</span>
+            <h1>Tailored Morning &<br>Night Routines</h1>
+            <p>Forget generic advice. Your SkinE routine is built specifically for your skin profile, concerns, and
+                goals — with clinical-grade precision.</p>
+            <a href="index.html#quiz" class="btn btn-primary">Discover My Routine</a>
+        </section>
+
+        <section class="routine-showcase reveal">
+            <h2 style="text-align: center; font-size: 2.4rem; margin-bottom: 0.8rem;">Clinical Care Plan</h2>
+            <p class="section-desc">Explore professional regimens for your skin profile</p>
+
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <button class="btn btn-secondary"
+                    onclick="currentSkinType='oily'; displayRoutine('morning')">Oily</button>
+                <button class="btn btn-secondary active"
+                    onclick="currentSkinType='dry'; displayRoutine('morning')">Dry</button>
+                <button class="btn btn-secondary"
+                    onclick="currentSkinType='combination'; displayRoutine('morning')">Combination</button>
+                <button class="btn btn-secondary"
+                    onclick="currentSkinType='sensitive'; displayRoutine('morning')">Sensitive</button>
+            </div>
+
+            <div class="time-tabs">
+                <button class="time-tab active">☀️ Morning</button>
+                <button class="time-tab">🌙 Night</button>
+            </div>
+
+            <div id="product-grid" class="routines-grid reveal"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+                <!-- Dynamically Injected -->
+            </div>
+        </section>
+
+        <section class="skin-types-section reveal"
+            style="background: rgba(0,0,0,0.02); border-top: 1px solid var(--br); border-bottom: 1px solid var(--br);">
+            <h2 style="text-align: center; font-size: 2.4rem; margin-bottom: 0.8rem;">Built for Your Skin</h2>
+            <p class="section-desc">Regimens uniquely formulated for every clinical profile</p>
+
+            <div class="skin-types-grid">
+                <div class="skin-type-card reveal">
+                    <span>💦</span>
+                    <h3>Oily</h3>
+                    <p>Sebum-control actives and lightweight non-comedogenic formulas to keep shine in check all day.
+                    </p>
+                </div>
+                <div class="skin-type-card reveal">
+                    <span>🌸</span>
+                    <h3>Dry</h3>
+                    <p>Ceramide-rich layering routines and occlusive finishes to rebuild and maintain your moisture
+                        barrier.</p>
+                </div>
+                <div class="skin-type-card reveal">
+                    <span>⚖️</span>
+                    <h3>Combination</h3>
+                    <p>Zone-targeted treatments that balance T-zone congestion while nourishing dry cheeks.</p>
+                </div>
+                <div class="skin-type-card reveal">
+                    <span>🌿</span>
+                    <h3>Sensitive</h3>
+                    <p>Fragrance-free, minimal-ingredient formulas built to calm reactivity and repair the skin barrier.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section reveal" style="text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.2rem;">Ready for Your Plan?</h2>
+            <p style="color: var(--mu); font-size: 1.1rem; margin-bottom: 2.5rem;">Join thousands who have discovered
+                their perfect clinical routine through AI.</p>
+            <a href="index.html" class="btn btn-primary">Start Your Analysis</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1.5rem; display: block;">SkinE</div>
+                <p style="max-width: 300px;">Advanced clinical AI combining dermatological precision with expert
+                    pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Data Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkinE. Skin intelligence, redefined.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

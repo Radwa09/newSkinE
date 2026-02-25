@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | AI Skin Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Specialized styles for AI Analysis page that are not global */
+        .hero {
+            min-height: 72vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 10% 4rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            color: var(--sc);
+            padding: .4rem 1.2rem;
+            border-radius: 50px;
+            font-size: .77rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            font-weight: 600;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sc);
+            animation: pulse-sc 2s infinite;
+        }
+
+        @keyframes pulse-sc {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 211, 238, .4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(34, 211, 238, 0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        [data-theme="dark"] .hero h1 {
+            background: linear-gradient(to bottom, #fff, #a0a0c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--mu);
+            max-width: 560px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-trust {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tp {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .78rem;
+            color: var(--mu);
+        }
+
+        .scan-sec {
+            padding: 3rem 10% 6rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .scan-frame {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            max-width: 320px;
+            margin: 0 auto;
+            border: 2px solid var(--pr);
+            box-shadow: var(--sh);
+            background: var(--bg2);
+        }
+
+        .hm-ov {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60px 40px at 45% 35%, rgba(255, 80, 80, .18), transparent 70%), radial-gradient(ellipse 40px 30px at 55% 55%, rgba(255, 140, 0, .12), transparent 70%), radial-gradient(ellipse 50px 35px at 30% 60%, rgba(255, 80, 80, .1), transparent 70%);
+            opacity: 0;
+            transition: opacity .8s;
+            pointer-events: none;
+        }
+
+        .scanning .hm-ov {
+            opacity: 1;
+        }
+
+        .sline {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--sc), transparent);
+            box-shadow: 0 0 12px var(--sc);
+            top: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scanning .sline {
+            animation: scanM 2.5s ease-in-out infinite;
+        }
+
+        @keyframes scanM {
+            0% {
+                top: 5%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 95%;
+                opacity: 0;
+            }
+        }
+
+        .corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+        }
+
+        .corner.tl {
+            top: 10px;
+            left: 10px;
+            border-top: 3px solid var(--ac);
+            border-left: 3px solid var(--ac);
+            border-radius: 4px 0 0 0;
+        }
+
+        .corner.tr {
+            top: 10px;
+            right: 10px;
+            border-top: 3px solid var(--ac);
+            border-right: 3px solid var(--ac);
+            border-radius: 0 4px 0 0;
+        }
+
+        .corner.bl {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 3px solid var(--ac);
+            border-left: 3px solid var(--ac);
+            border-radius: 0 0 0 4px;
+        }
+
+        .corner.br {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 3px solid var(--ac);
+            border-right: 3px solid var(--ac);
+            border-radius: 0 0 4px 0;
+        }
+
+        .sbar {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, .55);
+            backdrop-filter: blur(6px);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .76rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .conf-ring {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            display: none;
+        }
+
+        .ccirc {
+            stroke: var(--sc);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 126;
+            stroke-dashoffset: 126;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .ctext {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .68rem;
+            font-weight: 700;
+            color: var(--sc);
+        }
+
+        .ai-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .ais {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 14px;
+            padding: 1rem;
+        }
+
+        .ais-v {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--sc);
+            display: block;
+        }
+
+        .ais-l {
+            font-size: .72rem;
+            color: var(--mu);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #results {
+            display: none;
+            padding: 2rem 10% 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #results.visible {
+            display: block;
+            animation: fadeUp .6s ease;
+        }
+
+        .sum-card {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 22px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            display: grid;
+            grid-template-columns: auto 1fr 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .sc-ring {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: conic-gradient(var(--te) 0deg, var(--br) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 1.5s ease;
+            position: relative;
+        }
+
+        .sc-in {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sc-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--te);
+        }
+
+        .skin-badge {
+            display: inline-block;
+            margin-top: .6rem;
+            background: rgba(20, 184, 166, .15);
+            border: 1px solid var(--te);
+            color: var(--te);
+            padding: .2rem .8rem;
+            border-radius: 50px;
+            font-size: .7rem;
+            font-weight: 600;
+        }
+
+        .bt {
+            height: 6px;
+            background: var(--br);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: .3rem;
+        }
+
+        .bf {
+            height: 100%;
+            border-radius: 6px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .bl {
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+        }
+
+        .bm {
+            background: linear-gradient(90deg, #fb923c, #fbbf24);
+        }
+
+        .bb {
+            background: linear-gradient(90deg, var(--sc), var(--te));
+        }
+
+        .bd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .mcd {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 18px;
+            padding: 1.3rem;
+            backdrop-filter: blur(10px);
+            transition: all .3s;
+            position: relative;
+        }
+
+        .mcd:hover {
+            border-color: var(--pr);
+            transform: translateY(-4px);
+        }
+
+        .sv {
+            font-size: .65rem;
+            padding: .15rem .55rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .sv-l {
+            background: rgba(34, 197, 94, .15);
+            color: #22c55e;
+        }
+
+        .sv-m {
+            background: rgba(251, 146, 60, .15);
+            color: #fb923c;
+        }
+
+        .rc {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 18px;
+            padding: 1.4rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .chip {
+            padding: .28rem .85rem;
+            border-radius: 50px;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            font-size: .76rem;
+            font-weight: 500;
+            color: var(--tx);
+            transition: all .3s;
+        }
+
+        .chip:hover {
+            border-color: var(--te);
+            color: var(--te);
+        }
+
+        .tip-i {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 1px solid var(--br);
+            background: var(--sf);
+            font-size: .62rem;
+            cursor: pointer;
+            color: var(--mu);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-left: 4px;
+        }
+
+        .tip-t {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: var(--bg2);
+            border: 1px solid var(--br);
+            padding: .45rem .8rem;
+            border-radius: 9px;
+            font-size: .7rem;
+            color: var(--mu);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all .25s;
+            z-index: 10;
+            font-style: normal;
+        }
+
+        .tip-i:hover .tip-t {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-analysis.html" class="active">AI Analysis</a></li>
+                <li><a href="custom-routines.html">Routines</a></li>
+                <li><a href="partner-pharmacies.html">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html">Consultation</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle-wrap">
+            <span class="toggle-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-icon">☀️</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero reveal">
+            <div class="hero-badge"><span class="dot"></span>Clinical AI · 98% Accuracy</div>
+            <h1>AI-Powered<br>Deep Skin Analysis</h1>
+            <p>Clinical-grade assessment of acne, hydration, pigmentation, pores &amp; wrinkles — delivered in under 6
+                seconds.</p>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" id="heroBtn">✦ Start Free Scan</button>
+                <a href="#trust" class="btn btn-secondary">↓ Why SkinE?</a>
+            </div>
+            <div class="hero-trust">
+                <span class="tp">🔒 Data stays on device</span>
+                <span class="tp">🩺 Dermatologist-reviewed</span>
+                <span class="tp">⚡ Results in &lt;6 seconds</span>
+            </div>
+        </section>
+
+        <!-- SCANNER -->
+        <section class="scan-sec reveal" id="scanSection">
+            <div class="scan-wrap">
+                <div class="scan-frame" id="scanFrame">
+                    <div
+                        style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;">
+                        🧑</div>
+                    <div class="hm-ov" id="hmOv"></div>
+                    <div class="sline" id="sline"></div>
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                    <div class="sbar" id="sbar">Position your face</div>
+                    <div class="conf-ring" id="confRing">
+                        <svg viewBox="0 0 50 50">
+                            <circle cx="25" cy="25" r="20" stroke="rgba(255,255,255,0.1)" stroke-width="3"
+                                fill="none" />
+                            <circle cx="25" cy="25" r="20" class="ccirc" id="ccirc" />
+                        </svg>
+                        <div class="ctext" id="ctext">0%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="scan-info">
+                <h2 style="font-size:2rem; margin-bottom:1rem;">Clinical Intelligence</h2>
+                <p style="color:var(--mu); margin-bottom:1.8rem;">Our neural network parses over 2,000 textures and
+                    gradients per scan, providing medical-grade insights safely.</p>
+                <div class="ai-stats">
+                    <div class="ais"><span class="ais-v">98.4%</span><span class="ais-l">Precision</span></div>
+                    <div class="ais"><span class="ais-v">5.9s</span><span class="ais-l">Avg Scan</span></div>
+                </div>
+                <button class="btn btn-primary" id="scanBtn">✦ Run AI Analysis</button>
+            </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="reveal">
+            <div style="text-align:center; margin-bottom:3rem;">
+                <h2>Clinical Report</h2>
+                <p style="color:var(--mu);">Your unique skin profile analysis</p>
+            </div>
+
+            <div class="sum-card reveal">
+                <div style="text-align:center;">
+                    <div class="sc-ring" id="scRing">
+                        <div class="sc-in"><span class="sc-num" id="scNum">0</span><span
+                                style="font-size:.6rem; color:var(--mu);">SCORE</span></div>
+                    </div>
+                    <div class="skin-badge" id="skinBadge">Combination</div>
+                </div>
+                <div class="mm">
+                    <span style="font-size:.7rem; color:var(--mu);">OIL LEVEL</span><span
+                        style="font-weight:700;">Moderate</span>
+                    <div class="bt">
+                        <div class="bf bm" data-w="55"></div>
+                    </div>
+                </div>
+                <div class="mm">
+                    <span style="font-size:.7rem; color:var(--mu);">ACNE</span><span
+                        style="font-weight:700; color:#fb923c;">28% Mild</span>
+                    <div class="bt">
+                        <div class="bf bm" data-w="28"></div>
+                    </div>
+                </div>
+                <div class="mm">
+                    <span style="font-size:.7rem; color:var(--mu);">HYDRATION</span><span
+                        style="font-weight:700; color:var(--sc);">62%</span>
+                    <div class="bt">
+                        <div class="bf bb" data-w="62"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bd-grid">
+                <div class="mcd reveal"><span>🔴 Acne <span class="tip-i">i<span class="tip-t">Active breakouts and pore
+                                congestion.</span></span></span>
+                    <div style="font-size:1.6rem; font-weight:800; color:#fb923c;">28%</div>
+                    <div class="bt">
+                        <div class="bf bm" data-w="28"></div>
+                    </div>
+                </div>
+                <div class="mcd reveal"><span>🟤 Pigment <span class="tip-i">i<span class="tip-t">Sun damage and uneven
+                                skin tone.</span></span></span>
+                    <div style="font-size:1.6rem; font-weight:800; color:#22c55e;">14%</div>
+                    <div class="bt">
+                        <div class="bf bl" data-w="14"></div>
+                    </div>
+                </div>
+                <div class="mcd reveal"><span>⚪ Pores <span class="tip-i">i<span class="tip-t">Size and visibility
+                                across T-zone.</span></span></span>
+                    <div style="font-size:1.6rem; font-weight:800; color:#fb923c;">42%</div>
+                    <div class="bt">
+                        <div class="bf bm" data-w="42"></div>
+                    </div>
+                </div>
+                <div class="mcd reveal"><span>📏 Age <span class="tip-i">i<span class="tip-t">Fine lines and wrinkle
+                                depth mapping.</span></span></span>
+                    <div style="font-size:1.6rem; font-weight:800; color:#22c55e;">9%</div>
+                    <div class="bt">
+                        <div class="bf bl" data-w="9"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="clinical-verdict"></div>
+        </section>
+
+        <section id="trust" class="reveal" style="text-align:center;">
+            <div style="background:var(--cb); border:1px solid var(--br); padding:3rem; border-radius:40px;">
+                <h2 style="margin-bottom:1.5rem;">Clinical Transparency</h2>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem;">
+                    <div><span style="font-size:2rem;">🧬</span>
+                        <h4>Validated AI</h4>
+                        <p style="font-size:.8rem; color:var(--mu);">Trained on 500k clinical records.</p>
+                    </div>
+                    <div><span style="font-size:2rem;">🛡️</span>
+                        <h4>Privacy First</h4>
+                        <p style="font-size:.8rem; color:var(--mu);">Photos never leave your device.</p>
+                    </div>
+                    <div><span style="font-size:2rem;">👨‍⚕️</span>
+                        <h4>Expert Backed</h4>
+                        <p style="font-size:.8rem; color:var(--mu);">Dermatologist-certified logic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1.5rem; display: block;">SkinE</div>
+                <p style="max-width: 300px;">Advanced clinical AI combining dermatological precision with expert
+                    pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Data Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkinE. Skin intelligence, redefined.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific scan logic for this page
+        let scanning = false;
+        function startScan() {
+            if (scanning) return; scanning = true;
+            document.getElementById('scanSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const frame = document.getElementById('scanFrame'), sbar = document.getElementById('sbar'), cr = document.getElementById('confRing'), cc = document.getElementById('ccirc'), ct = document.getElementById('ctext');
+            frame.classList.add('scanning'); sbar.textContent = 'Scanning…'; cr.style.display = 'block';
+            let p = 0, ci = setInterval(() => { p = Math.min(p + 2, 98); cc.style.strokeDashoffset = 126 - (126 * p / 100); ct.textContent = p + '%'; if (p >= 98) clearInterval(ci); }, 60);
+            const msgs = ['Mapping skin zones…', 'Analysing acne activity…', 'Measuring hydration…', 'Calculating results…'];
+            msgs.forEach((m, i) => setTimeout(() => { sbar.textContent = m; }, i * 1400));
+            setTimeout(() => {
+                frame.classList.remove('scanning'); sbar.textContent = '✓ Complete';
+                const r = document.getElementById('results'); r.style.display = 'block';
+                setTimeout(() => { r.classList.add('visible'); r.scrollIntoView({ behavior: 'smooth' }); }, 100);
+                let s = 0, si = setInterval(() => { s = Math.min(s + 1, 72); document.getElementById('scNum').textContent = s; const deg = s * 3.6; document.getElementById('scRing').style.background = 'conic-gradient(var(--te) ' + deg + 'deg, var(--br) ' + deg + 'deg)'; if (s >= 72) clearInterval(si); }, 25);
+                setTimeout(() => { document.querySelectorAll('.bf').forEach(b => { b.style.width = (b.dataset.w || 0) + '%'; }); }, 400);
+                scanning = false;
+            }, 6000);
+        }
+        document.getElementById('scanBtn').addEventListener('click', startScan);
+        document.getElementById('heroBtn').addEventListener('click', startScan);
+    </script>
+</body>
+
+</html>

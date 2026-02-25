@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | Partner Pharmacies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 10% 4rem;
+        }
+
+        .page-hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            color: var(--sc);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        [data-theme="dark"] .page-hero h1 {
+            background: linear-gradient(to bottom, #fff, #a0a0c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            color: var(--mu);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        .pharmacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            padding: 2rem 10% 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ph-card {
+            background: var(--cb);
+            border: 1px solid var(--br);
+            border-radius: 30px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ph-card:hover {
+            border-color: var(--pr);
+            transform: translateY(-8px);
+            box-shadow: var(--sh);
+        }
+
+        .ph-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .ph-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .ph-meta {
+            font-size: 0.85rem;
+            color: var(--mu);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .v-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .v-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: v-pulse 2s infinite;
+        }
+
+        @keyframes v-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .ph-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .phs {
+            background: var(--sf);
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--br);
+        }
+
+        .phs span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--mu);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .phs strong {
+            font-size: 1.1rem;
+            color: var(--sc);
+        }
+
+        .ph-map-preview {
+            height: 120px;
+            background: var(--sf2);
+            border: 1px solid var(--br);
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .ph-tag {
+            font-size: 0.75rem;
+            background: var(--sf);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            color: var(--mu);
+            border: 1px solid var(--br);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-analysis.html">AI Analysis</a></li>
+                <li><a href="custom-routines.html">Routines</a></li>
+                <li><a href="partner-pharmacies.html" class="active">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html">Consultation</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle-wrap">
+            <span class="toggle-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-icon">☀️</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero reveal">
+            <span class="badge">📍 Global Network</span>
+            <h1>Certified Partner<br>Pharmacies</h1>
+            <p>We've partnered with the finest clinical pharmacies to ensure your tailored skincare is verified,
+                available, and ready for you.</p>
+            <a href="#pharmacist-consultation.html" class="btn btn-primary">Find Nearest Center</a>
+        </section>
+
+        <div class="pharmacy-grid">
+            <!-- Pharmacy 1 -->
+            <div class="ph-card reveal">
+                <div class="ph-header">
+                    <div>
+                        <div class="ph-name">MedCare Central</div>
+                        <div class="ph-meta">📍 0.8 km · 12 min drive</div>
+                    </div>
+                    <div class="v-badge">
+                        <div class="v-dot"></div> Verified
+                    </div>
+                </div>
+                <div class="ph-stats">
+                    <div class="phs"><span>Stock Status</span><strong>95% Range</strong></div>
+                    <div class="phs"><span>Rating</span><strong>4.9/5.0</strong></div>
+                </div>
+                <div class="ph-map-preview">🗺️</div>
+                <div class="tag-list">
+                    <span class="ph-tag">Express Pickup</span>
+                    <span class="ph-tag">Dermato-Testing</span>
+                    <span class="ph-tag">Open 24/7</span>
+                </div>
+                <button class="btn btn-secondary" style="width:100%">Connect to Pharmacy</button>
+            </div>
+
+            <!-- Pharmacy 2 -->
+            <div class="ph-card reveal">
+                <div class="ph-header">
+                    <div>
+                        <div class="ph-name">SkinCare Plus+</div>
+                        <div class="ph-meta">📍 1.4 km · 18 min drive</div>
+                    </div>
+                    <div class="v-badge">
+                        <div class="v-dot"></div> Verified
+                    </div>
+                </div>
+                <div class="ph-stats">
+                    <div class="phs"><span>Stock Status</span><strong>82% Range</strong></div>
+                    <div class="phs"><span>Rating</span><strong>4.8/5.0</strong></div>
+                </div>
+                <div class="ph-map-preview">🗺️</div>
+                <div class="tag-list">
+                    <span class="ph-tag">Home Delivery</span>
+                    <span class="ph-tag">Consultation</span>
+                </div>
+                <button class="btn btn-secondary" style="width:100%">Connect to Pharmacy</button>
+            </div>
+
+            <!-- Pharmacy 3 -->
+            <div class="ph-card reveal">
+                <div class="ph-header">
+                    <div>
+                        <div class="ph-name">DermaPharma Co.</div>
+                        <div class="ph-meta">📍 2.1 km · 25 min drive</div>
+                    </div>
+                    <div class="v-badge">
+                        <div class="v-dot"></div> Verified
+                    </div>
+                </div>
+                <div class="ph-stats">
+                    <div class="phs"><span>Stock Status</span><strong>Full Range</strong></div>
+                    <div class="phs"><span>Rating</span><strong>4.7/5.0</strong></div>
+                </div>
+                <div class="ph-map-preview">🗺️</div>
+                <div class="tag-list">
+                    <span class="ph-tag">Clinical Grade</span>
+                    <span class="ph-tag">Bulk Savings</span>
+                </div>
+                <button class="btn btn-secondary" style="width:100%">Connect to Pharmacy</button>
+            </div>
+
+            <!-- Pharmacy 4 -->
+            <div class="ph-card reveal">
+                <div class="ph-header">
+                    <div>
+                        <div class="ph-name">City Wellness Hub</div>
+                        <div class="ph-meta">📍 3.5 km · 40 min drive</div>
+                    </div>
+                    <div class="v-badge">
+                        <div class="v-dot"></div> Verified
+                    </div>
+                </div>
+                <div class="ph-stats">
+                    <div class="phs"><span>Stock Status</span><strong>75% Range</strong></div>
+                    <div class="phs"><span>Rating</span><strong>4.6/5.0</strong></div>
+                </div>
+                <div class="ph-map-preview">🗺️</div>
+                <div class="tag-list">
+                    <span class="ph-tag">Natural Care</span>
+                    <span class="ph-tag">Expert Staff</span>
+                </div>
+                <button class="btn btn-secondary" style="width:100%">Connect to Pharmacy</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1.5rem; display: block;">SkinE</div>
+                <p style="max-width: 300px;">Advanced clinical AI combining dermatological precision with expert
+                    pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Data Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 SkinE. Skin intelligence, redefined.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

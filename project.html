@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinE | Intelligent Skincare Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">SkinE</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="ai-analysis.html">AI Analysis</a></li>
+                <li><a href="custom-routines.html">Routines</a></li>
+                <li><a href="partner-pharmacies.html">Pharmacies</a></li>
+                <li><a href="pharmacist-consultation.html">Consultation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Embrace Your Natural Glow</h1>
+            <p>Welcome to SkinE, where science meets self-care. Our AI analysis helps you understand your skin's
+                unique language with kindness and precision.</p>
+            <a href="#quiz" class="btn" onclick="startCamera()">Reveal Your Routine</a>
+        </section>
+
+        <section id="quiz">
+            <div id="quiz-screen" class="quiz-container">
+                <h2 style="margin-bottom: 1rem;">Skin Wellness Scan</h2>
+                <p style="margin-bottom: 2rem;">Let's uncover what your skin needs today. Our gentle AI is ready when
+                    you are.</p>
+
+                <div id="scanner-view" class="scanner-container hidden">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <div class="scanner-overlay">
+                        <div class="scan-frame"></div>
+                        <div id="scan-line" class="scan-line"></div>
+                        <div id="scan-status" class="scan-status">Softly align your face...</div>
+                    </div>
+                </div>
+
+                <div id="quiz-intro">
+                    <button class="btn" id="start-scan-btn" onclick="startCamera()">Connect with SkinE AI</button>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: #888;">Your privacy is sacred. local
+                        processing only.</p>
+                </div>
+
+                <div id="scan-actions" class="hidden" style="margin-top: 2rem;">
+                    <button class="btn" id="perform-scan-btn" onclick="performAIScan()">Begin Your Analysis</button>
+                </div>
+            </div>
+
+            <div id="result-screen" class="quiz-container result-layout hidden">
+                <div class="main-results">
+                    <h2 class="section-title">Your Custom Care Plan</h2>
+                    <p class="section-subtitle">Scientifically matched products with trusted pharmacy partners and
+                        ongoing expert supervision.</p>
+
+                    <div id="ai-stats" class="stats-grid clinical-stats">
+                        <!-- Stats injected by JS -->
+                    </div>
+
+                    <div class="routine-header">
+                        <div class="routine-tabs">
+                            <button class="tab-btn active" onclick="displayRoutine('morning')">Morning</button>
+                            <button class="tab-btn" onclick="displayRoutine('night')">Night</button>
+                        </div>
+                        <h3>Step-by-Step Routine</h3>
+                    </div>
+
+                    <div id="product-grid" class="product-grid clinical-routine">
+                        <!-- Products will be injected here -->
+                    </div>
+
+                    <div class="continuous-care">
+                        <h3>Continuous Care Program</h3>
+                        <p>Skincare isn't a one-time guess. Connect with certified dermato-pharmacists to monitor your
+                            progress, adjust products, and answer your concerns in real-time.</p>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <button class="btn"
+                            style="background: transparent; border: 1px solid var(--primary); color: var(--primary);"
+                            onclick="restartQuiz()">New Analysis</button>
+                    </div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>Find Your Products</h3>
+                        <div class="pharmacy-list">
+                            <div class="pharmacy-item clinical-partner">
+                                <div class="partner-info">
+                                    <strong>CarePharmacy</strong>
+                                    <span>Nearest • 4.9 Rating</span>
+                                </div>
+                                <div class="partner-meta">
+                                    <span class="delivery-time">15 mins</span>
+                                    <button class="small-order-btn">Order Cart</button>
+                                </div>
+                            </div>
+                            <div class="pharmacy-item clinical-partner">
+                                <div class="partner-info">
+                                    <strong>DermaStore Online</strong>
+                                    <span>Best Price • 4.8 Rating</span>
+                                </div>
+                                <div class="partner-meta">
+                                    <span class="delivery-time">2-3 hrs</span>
+                                    <button class="small-order-btn">Order Cart</button>
+                                </div>
+                            </div>
+                            <div class="pharmacy-item clinical-partner">
+                                <div class="partner-info">
+                                    <strong>City Health Pharmacy</strong>
+                                    <span>2.1 km away • 4.6 Rating</span>
+                                </div>
+                                <div class="partner-meta">
+                                    <span class="delivery-time">Pickup</span>
+                                    <button class="small-order-btn">Order Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Pharmacist Care</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">Connect with certified dermato-pharmacists
+                            for clinical follow-up.</p>
+                        <button class="btn premium-btn" onclick="openUpgradeModal()">Pharmacist consultation</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Upgrade Modal -->
+        <div id="upgrade-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeUpgradeModal()">&times;</span>
+                <h2 style="color: var(--accent);">Upgrade to SkinE Pro</h2>
+                <div class="premium-features">
+                    <p>15-minute live chat with a professional</p>
+                    <p>Personalized 12-week routine tracker</p>
+                    <p>10% discount on all partner pharmacies</p>
+                </div>
+                <div class="payment-sim">
+                    <p>Total: <strong>$15.00</strong></p>
+                    <button class="btn premium-btn" onclick="simulateUpgrade()">Start Your Journey</button>
+                    <div id="upgrade-status" class="final-upgrade-status hidden">Connecting...</div>
+                </div>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2>The SkinE Philosophy</h2>
+            <p>SkinE isn't just about products; it's about the relationship
+                you have with yourself. We combine deep technology with a heart for wellness to help you thrive.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">SkinE</div>
+                <p>Advanced clinical AI combining dermatological precision with expert pharmacist follow-up.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="ai-analysis.html">AI Skin Analysis</a>
+                <a href="custom-routines.html">Custom Routines</a>
+                <a href="partner-pharmacies.html">Partner Pharmacies</a>
+                <a href="pharmacist-consultation.html">Pharmacist Consultation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#about">Contact Us</a>
+                <a href="#about">Privacy Policy</a>
+                <a href="#about">Terms of Service</a>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.5;">&copy; 2026 SkinE. Made with love for your skin.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
